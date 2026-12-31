@@ -1,5 +1,7 @@
 # My shop
 
+This is a practice shop for a class. Nothing is really for sale, and stock numbers are demo data.
+
 - Shop name - Mato & Dhago (working name, can change before deploy)
 - Who buys - students and young people in Nepal who want a small, affordable gift.
 - What makes it different - a free gift note, handwritten and packed with the order.
@@ -8,13 +10,12 @@
 
 | Product | Price | Choices |
 | --- | --- | --- |
-| Dhaka fabric tote bag | NPR 850 | 2 colours (TODO name them) |
+| Dhaka fabric tote bag | NPR 850 | Orange or red |
 | Handmade felt coasters, set of 4 | NPR 450 | None |
 | Lokta paper notebook | NPR 350 | Plain or printed cover |
 
-- TODO - Write a short, true description for each product (size, material, who makes it).
-- TODO - Take or get permission for a clear photo of each product and choice.
-- TODO - Count the starting stock for each choice.
+- Photos are free stock photos of similar items. The shop says so and credits the photographers.
+- Demo stock - orange bag 5, red bag 0 (to show sold out), coasters 8, plain notebook 6, printed notebook 2.
 
 ## Pages
 

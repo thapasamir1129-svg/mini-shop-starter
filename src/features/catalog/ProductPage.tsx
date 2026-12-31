@@ -32,7 +32,7 @@ function ProductDetails({ product }: { product: Product }) {
       </Link>
       <article className="mt-4 grid gap-6 md:grid-cols-2">
         <Card className="self-start">
-          <ProductPhoto />
+          <ProductPhoto photo={(selected ?? variants[0])?.photo} />
         </Card>
         <div className="grid content-start gap-4">
           <h1 className="text-2xl">{product.name}</h1>

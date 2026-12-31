@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
+import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
 
 export function Layout() {
   const { pathname } = useLocation()
@@ -32,9 +32,16 @@ export function Layout() {
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl p-4 pb-24 lg:pb-8">
+      <main className="mx-auto max-w-6xl p-4 pb-8">
         <Outlet />
       </main>
+      {/* The space below keeps the bottom bar from covering the footer. */}
+      <footer className="mx-auto max-w-6xl px-4 pb-24 text-muted-foreground lg:pb-8">
+        <p>This is a practice shop. Nothing is for sale, and the photos show similar items.</p>
+        <Link to="/credits" className="inline-flex min-h-11 items-center font-semibold text-primary">
+          Photo credits
+        </Link>
+      </footer>
     </>
   )
 }

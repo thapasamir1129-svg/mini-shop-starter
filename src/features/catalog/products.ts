@@ -1,9 +1,16 @@
+export type Photo = {
+  src: string
+  /** Describes the photo for people who cannot see it. */
+  alt: string
+}
+
 export type Variant = {
   id: string
   /** The colour or cover the buyer sees. */
   label: string
   stock: number
   active: boolean
+  photo: Photo
 }
 
 export type Product = {
@@ -19,8 +26,8 @@ export type Product = {
 }
 
 // A local list for milestone 1. Milestone 4 moves it to Supabase.
-// TODO: SAMPLE DATA. Replace every stock number and the "Colour 1" and
-// "Colour 2" names with real ones, and add photos and fuller descriptions.
+// This is a practice shop, so the stock numbers and colours are demo data.
+// The photos show similar items. See photoCredits.ts for who took them.
 export const products: Product[] = [
   {
     id: 'dhaka-tote-bag',
@@ -30,8 +37,20 @@ export const products: Product[] = [
     active: true,
     choiceName: 'Colour',
     variants: [
-      { id: 'dhaka-tote-bag-1', label: 'Colour 1', stock: 5, active: true },
-      { id: 'dhaka-tote-bag-2', label: 'Colour 2', stock: 0, active: true },
+      {
+        id: 'dhaka-tote-bag-orange',
+        label: 'Orange',
+        stock: 5,
+        active: true,
+        photo: { src: '/products/tote-orange.webp', alt: 'Orange patterned fabric bag with short round handles' },
+      },
+      {
+        id: 'dhaka-tote-bag-red',
+        label: 'Red',
+        stock: 0,
+        active: true,
+        photo: { src: '/products/tote-red.webp', alt: 'Red striped fabric bag lying on paving stones' },
+      },
     ],
   },
   {
@@ -40,7 +59,15 @@ export const products: Product[] = [
     description: 'Four handmade felt coasters, sold as one set.',
     pricePaisa: 45000,
     active: true,
-    variants: [{ id: 'felt-coasters-standard', label: 'Standard', stock: 8, active: true }],
+    variants: [
+      {
+        id: 'felt-coasters-standard',
+        label: 'Standard',
+        stock: 8,
+        active: true,
+        photo: { src: '/products/coasters.webp', alt: 'Handmade round coasters beside a cup of coffee and an open book' },
+      },
+    ],
   },
   {
     id: 'lokta-notebook',
@@ -50,8 +77,20 @@ export const products: Product[] = [
     active: true,
     choiceName: 'Cover',
     variants: [
-      { id: 'lokta-notebook-plain', label: 'Plain', stock: 6, active: true },
-      { id: 'lokta-notebook-printed', label: 'Printed', stock: 2, active: true },
+      {
+        id: 'lokta-notebook-plain',
+        label: 'Plain',
+        stock: 6,
+        active: true,
+        photo: { src: '/products/notebook-plain.webp', alt: 'Closed notebook with a plain black cover' },
+      },
+      {
+        id: 'lokta-notebook-printed',
+        label: 'Printed',
+        stock: 2,
+        active: true,
+        photo: { src: '/products/notebook-printed.webp', alt: 'Closed notebook with a blue and purple patterned cover' },
+      },
     ],
   },
 ]
