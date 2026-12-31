@@ -2,10 +2,9 @@
 
 Updated 2026-12-31. The GitHub issues hold the tasks and their checks. This page is only a summary.
 
-- **Done:** shop plan (#1, merged).
-- **Waiting for Samir's review:** milestone 1, catalogue (#2, pull request #7).
+- **Done:** shop plan (#1), catalogue (#2) and products from Supabase (#8). All are merged.
 - **Next:** milestone 2, see the shop on a real phone (#3). Then the cart (#4).
-- **Later:** database, login, admin, test payments with the free gift note (#5), deploy, PWA.
+- **Later:** the other database tables, login, admin, test payments with the free gift note (#5), deploy, PWA.
 
 ## Still to decide
 
