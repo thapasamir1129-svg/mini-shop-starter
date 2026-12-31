@@ -11,7 +11,7 @@ Use test accounts and Khalti sandbox only.
 - [ ] .gitignore covers .env and .env.local, Git tracks neither and .env.example has empty values.
 - [ ] No private keys or tokens appear in Git, browser code or VITE_ variables.
       Only the Supabase URL and publishable key belong in the browser (see docs/DEPLOY.md).
-- [ ] The server checks whole positive quantities, combines duplicates and reloads prices and stock by product ID.
+- [ ] The server checks whole positive quantities, combines duplicates and reloads prices and stock by variant ID.
 - [ ] The server calculates the total itself and rechecks stock before deducting it once.
 - [ ] Every Supabase table has row-level security (RLS) enabled.
       Check with two customers that neither can read or edit the other's orders.

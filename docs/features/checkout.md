@@ -10,7 +10,7 @@ Review, payment return and pending or failed payment
 
 ## Data used
 
-Signed-in user, products, orders, order_items and Khalti sandbox lookup
+Signed-in user, products, product_variants, orders, order_items and Khalti sandbox lookup
 
 ## Rules
 
@@ -18,9 +18,9 @@ TODO - Choose the return page path.
 Use one Vercel function at /api/payment with start and verify actions.
 
 1. Verify the Supabase session on both actions and use its user ID.
-2. For start, accept product IDs and positive whole quantities.
-3. Combine duplicates and reload active products, stock and prices on the server.
-4. Calculate the total in paisa and ask for review if the quote changed.
+2. For start, accept variant IDs, positive whole quantities, delivery details and an optional gift note.
+3. Combine duplicates and reload active products and variants, stock and prices on the server.
+4. Add the delivery fee, calculate the total in paisa and ask for review if the quote changed.
 5. Save a pending order and its item snapshots together.
 6. Start a sandbox payment for that order and amount from the server.
    Use fixed Khalti endpoints and build the return URL from SHOP_URL.

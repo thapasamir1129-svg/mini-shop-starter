@@ -44,6 +44,6 @@ This file is the single source of project rules.
 - Never put secrets in browser code, VITE_ variables, logs, chat or Git.
 - Commit only empty variable names in .env.example.
 - Enforce permissions in Supabase and check the signed-in user on the server.
-- Always recheck prices and stock on the server using product IDs and quantities.
+- Always recheck prices and stock on the server using variant IDs and quantities. Each colour or cover is a variant with its own stock.
 - Use NPR and test payments only.
 - Mark orders paid only after server verification with the payment provider.
