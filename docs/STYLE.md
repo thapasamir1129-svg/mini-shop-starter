@@ -1,7 +1,16 @@
 # Shop style
 
-TODO - Choose your colours and font pair.
-Start with these defaults and check both themes after each change.
+Mato & Dhago should feel like a small handmade shop: warm cream paper, deep red accents and clear product photos.
+Check both themes after each change.
+
+## Look and feel
+
+- Let the product photos do the work. Keep backgrounds plain and cards simple.
+- Use deep red for main buttons, links and the selected choice only.
+- Show prices in bold body text, at least 18px, as NPR 850.00.
+- Use the lokta-paper look only on the gift note preview, made with colour tokens and a border.
+- Error text is burnt orange, not red, so it never looks like a button. Always add words or an icon.
+- TODO - Choose a logo or use the shop name in the heading font.
 
 ## Colour tokens
 
@@ -11,16 +20,19 @@ Use :root for light mode and .dark for dark mode.
 
 | Job | shadcn variable | Light | Dark | Tailwind class |
 | --- | --- | --- | --- | --- |
-| Page | --background | #F8FAFC | #0F172A | bg-background |
-| Surface | --card | #FFFFFF | #1E293B | bg-card |
-| Text | --foreground | #0F172A | #F8FAFC | text-foreground |
-| Primary | --primary | #115E59 | #5EEAD4 | bg-primary |
-| Button label | --primary-foreground | #FFFFFF | #042F2E | text-primary-foreground |
-| Muted fill | --muted | #F1F5F9 | #334155 | bg-muted |
-| Muted text | --muted-foreground | #475569 | #CBD5E1 | text-muted-foreground |
-| Border | --border | #64748B | #94A3B8 | border-border |
-| Success text | --success | #166534 | #86EFAC | text-success |
-| Error text | --destructive | #991B1B | #FCA5A5 | text-destructive |
+| Page | --background | #FBF5E9 | #1E1512 | bg-background |
+| Surface | --card | #FFFDF8 | #2B1F1A | bg-card |
+| Text | --foreground | #2B1D16 | #FBF5E9 | text-foreground |
+| Primary | --primary | #8E1F2B | #F2A0A0 | bg-primary |
+| Button label | --primary-foreground | #FFFFFF | #3B0A10 | text-primary-foreground |
+| Muted fill | --muted | #F1E7D5 | #3D2E27 | bg-muted |
+| Muted text | --muted-foreground | #5F4B3F | #DCCBB8 | text-muted-foreground |
+| Border | --border | #8A7462 | #A08C7B | border-border |
+| Success text | --success | #2F5D34 | #9BD6A0 | text-success |
+| Error text | --destructive | #A33A00 | #FFB38A | text-destructive |
+
+These text colours were calculated at 4.5 to 1 or better on the page, card and muted fills in both themes.
+Recheck them on real screens.
 
 Match --card-foreground to --foreground and --ring to --primary.
 Keep shadcn's Tailwind mappings and add any missing roles.
@@ -36,6 +48,7 @@ For Tailwind 4, map each variable in `@theme inline` like this.
 ## Type and layout
 
 - Headings use --font-serif (Georgia, serif) and body uses --font-sans (system-ui, sans-serif).
+- Nepali text in a gift note uses the phone's own Devanagari font. Check it on a real phone.
 - Start body text at 16px and headings at 24px.
 - Use 4px for tiny gaps and multiples of 8px for larger spaces.
 - Use gap-1, gap-2, gap-4, gap-6 and gap-8 for 4, 8, 16, 24 and 32px.
@@ -54,5 +67,5 @@ For Tailwind 4, map each variable in `@theme inline` like this.
 ## Don't
 
 - Don't use raw colour codes or palette classes in components.
-- Don't rely on colour alone to explain stock or errors.
+- Don't rely on colour alone to explain stock, errors or a selected colour or cover.
 - Don't hide actions behind hover or force sideways scrolling.

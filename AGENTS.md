@@ -3,6 +3,15 @@
 Read [docs/README.md](docs/README.md) first.
 This file is the single source of project rules.
 
+## How we work
+
+- When the student asks for a GitHub step, follow [docs/WORKFLOW.md](docs/WORKFLOW.md). Students write their own requests using [docs/PROMPTS.md](docs/PROMPTS.md).
+- Always work from an issue with a **Done when** checklist. Use one branch per issue, `task/<number>-<short-name>`. Never commit to main.
+- Plan first. Wait for the student's yes and build one small step. Record decisions in [docs/DECISIONS.md](docs/DECISIONS.md). Test at 360, 412, 768 and 1024 px and on a phone. Save evidence.
+- Show commands first and ask before creating or changing anything on GitHub. Wait for a clear yes.
+- Never approve or merge for the student. Only the independent human reviewer approves and merges the version they tested.
+- Keep secrets out of chat, issues and commits.
+
 ## Work in small steps
 
 - Read the student's plan and the current feature guide.

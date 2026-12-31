@@ -39,7 +39,7 @@ Keep passwords and keys out of chat.
 - [ ] Pick Claude Code, Codex, Gemini CLI or Copilot for the build.
 
 A skill gives your AI a checklist for a repeatable job (see `docs/SKILLS.md`).
-In Claude Code, run `/mobile-check` after each screen and `/security-check` before each push.
+Ask Claude Code to use `mobile-check` after each screen and `security-check` before each push.
 In Codex, Gemini CLI or Copilot, paste the matching `SKILL.md` from `.claude/skills/` as instructions.
 
 When you are ready to code, open `docs/features/catalog.md`.

@@ -81,6 +81,8 @@ code .
 If the `code` command is unavailable, choose **File → Open Folder** in VS Code and select `my-shop`.
 If your teacher gave you a folder instead, copy the whole folder, including hidden files, and rename your copy.
 
+For class, start with [the Claude Code workflow](docs/WORKFLOW.md). Keep planning notes until Claude starts your planning branch.
+
 ## Plan your shop with free Claude chat
 
 Start a new chat in [Claude](https://claude.ai/).
@@ -155,52 +157,35 @@ Open the whole shop folder so your tool can read the [project rules](AGENTS.md).
 | Gemini CLI | [GEMINI.md](GEMINI.md) points to AGENTS.md |
 | GitHub Copilot | [.github/copilot-instructions.md](.github/copilot-instructions.md) points to AGENTS.md |
 
-### The golden loop
+### The class workflow
 
-1. **Read** the [docs index](docs/README.md), your plan and the current feature guide.
-2. **Plan** one small change and review the assistant's plan.
-3. **Build** only that step and ask the assistant to get permission before installing packages.
-4. **Test** on your laptop at 360px, 412px, 768px and 1024px, in that order.
-   From milestone 2, repeat every change on a real phone too.
-5. **Run the skills** below and fix any failed checks.
-   Ask what changed, what you should see and which checks remain untested.
-6. **Commit** the files you reviewed to save a checkpoint.
-   Run `/security-check` before every push to GitHub.
+Follow [How we work](docs/WORKFLOW.md) in Claude Code. Install GitHub CLI and sign in first.
+Write your requests in plain English using [the prompt book](docs/PROMPTS.md).
+Ask Claude to set up the board (step 1). Add a task only if it is missing (step 2).
+Start with your planning issue. Use the real numbers Claude returns.
+Plan, build and test one small change at a time (steps 3–5). Save evidence.
+Ask Claude to finish (step 6). A classmate reviews and merges on GitHub (step 7).
+After merge, ask Claude to post the report and move the card (step 8).
 
-### Prompts to try one at a time
-
-Start with the [catalogue guide](docs/features/catalog.md).
-
-> Read AGENTS.md and plan step 1 using my products and the setup guide.
-> Show a catalogue and details without a cart yet.
-
-After reviewing the plan, ask for the first small change.
-
-> Set up Vite using the separate folder in docs/ARCHITECTURE.md.
-> Ask before installing anything.
-> Show me how to run the app and what I should see.
-
-When the catalogue works, try the [phone guide](docs/features/mobile.md).
-
-> Guide me through milestone 2 only.
-> Show me which address to open and how to check the last card on my phone.
+Repeat for the [catalogue](docs/features/catalog.md), then the [phone preview](docs/features/mobile.md).
+Use steps 9 and 10 for explanations and safe undo.
 
 ## Skills
 
 A skill is a checklist your assistant can follow.
-In Claude Code, type a command such as `/mobile-check Check the catalogue`.
+In Claude Code, ask in your own words for a phone layout check on the catalogue.
 In Codex, Gemini CLI or Copilot, open the linked file and paste its contents as instructions.
 Name the screen or feature you want checked.
 
 | Skill | When to run it |
 | --- | --- |
-| [`/design-review`](.claude/skills/design-review/SKILL.md) | After styling a screen, compare it with your style guide in both themes. |
-| [`/feature-check`](.claude/skills/feature-check/SKILL.md) | Before finishing a feature, try each item in its checklist. |
-| [`/security-check`](.claude/skills/security-check/SKILL.md) | Before every push and after changes to permissions, login or payments. |
-| [`/accessibility-check`](.claude/skills/accessibility-check/SKILL.md) | After changing controls or colours, check labels, contrast, keyboard use and tap sizes. |
-| [`/mobile-check`](.claude/skills/mobile-check/SKILL.md) | After every new or changed screen, test from phone to desktop. |
-| [`/deploy-check`](.claude/skills/deploy-check/SKILL.md) | After publishing, changing DNS or adding the PWA, check the live site. |
-| [`/unslop`](.claude/skills/unslop/SKILL.md) | When a page looks generic, simplify its styling and compare before and after. |
+| [`design-review`](.claude/skills/design-review/SKILL.md) | After styling a screen, compare it with your style guide in both themes. |
+| [`feature-check`](.claude/skills/feature-check/SKILL.md) | Before finishing a feature, try each item in its checklist. |
+| [`security-check`](.claude/skills/security-check/SKILL.md) | Before every push and after changes to permissions, login or payments. |
+| [`accessibility-check`](.claude/skills/accessibility-check/SKILL.md) | After changing controls or colours, check labels, contrast, keyboard use and tap sizes. |
+| [`mobile-check`](.claude/skills/mobile-check/SKILL.md) | After every new or changed screen, test from phone to desktop. |
+| [`deploy-check`](.claude/skills/deploy-check/SKILL.md) | After publishing, changing DNS or adding the PWA, check the live site. |
+| [`unslop`](.claude/skills/unslop/SKILL.md) | When a page looks generic, simplify its styling and compare before and after. |
 
 See [docs/SKILLS.md](docs/SKILLS.md) for more examples and checks you can add.
 
@@ -211,16 +196,16 @@ Write down one thing you learned after each milestone.
 
 | Step | What you will learn | Skills to focus on |
 | --- | --- | --- |
-| 1. [Catalogue](docs/features/catalog.md) | Set up Vite and reuse cards to show your three products. | `/design-review`, then `/unslop` if needed |
-| 2. [Phone preview](docs/features/mobile.md) | Open the shop over Wi-Fi and tap through a product. | `/mobile-check` |
-| 3. [Cart](docs/features/cart.md) | Use React state to change quantities and totals. | `/mobile-check`, `/accessibility-check` |
-| 4. [Database](docs/ARCHITECTURE.md) | Create four Supabase tables, restrict access and load saved products. | `/security-check`, repeat catalogue checks |
-| 5. [Login](docs/features/auth.md) | Keep a customer signed in after refreshing the page. | `/security-check` |
-| 6. [Admin](docs/features/admin.md) | Restrict product edits and photo uploads by role. | `/security-check` |
-| 7. [Test payments](docs/features/checkout.md) and [orders](docs/features/orders.md) | Verify Khalti payments on Vercel and test receipts with two accounts. | `/security-check`, then `/feature-check` separately for payments and orders |
-| 8. [Your domain](docs/DEPLOY.md) | Point DNS to Vercel and test HTTPS on your phone. | `/deploy-check` |
-| 9. [PWA](docs/features/mobile.md) | Install the shop on your Home Screen and reopen the catalogue offline. | Repeat `/deploy-check` |
-| 10. [Capacitor](docs/features/mobile.md) (optional) | Package the same build for Android or iOS and test navigation. | `/mobile-check`, `/accessibility-check` |
+| 1. [Catalogue](docs/features/catalog.md) | Set up Vite and reuse cards to show your three products. | `design-review`, then `unslop` if needed |
+| 2. [Phone preview](docs/features/mobile.md) | Open the shop over Wi-Fi and tap through a product. | `mobile-check` |
+| 3. [Cart](docs/features/cart.md) | Use React state to change quantities and totals. | `mobile-check`, `accessibility-check` |
+| 4. [Database](docs/ARCHITECTURE.md) | Create five Supabase tables, restrict access and load saved products. | `security-check`, repeat catalogue checks |
+| 5. [Login](docs/features/auth.md) | Keep a customer signed in after refreshing the page. | `security-check` |
+| 6. [Admin](docs/features/admin.md) | Restrict product edits and photo uploads by role. | `security-check` |
+| 7. [Test payments](docs/features/checkout.md) and [orders](docs/features/orders.md) | Verify Khalti payments on Vercel and test receipts with two accounts. | `security-check`, then `feature-check` separately for payments and orders |
+| 8. [Your domain](docs/DEPLOY.md) | Point DNS to Vercel and test HTTPS on your phone. | `deploy-check` |
+| 9. [PWA](docs/features/mobile.md) | Install the shop on your Home Screen and reopen the catalogue offline. | Repeat `deploy-check` |
+| 10. [Capacitor](docs/features/mobile.md) (optional) | Package the same build for Android or iOS and test navigation. | `mobile-check`, `accessibility-check` |
 
 ## Run it
 
@@ -301,7 +286,7 @@ See the [checkout guide](docs/features/checkout.md) for the start and verificati
 
 Follow [docs/DEPLOY.md](docs/DEPLOY.md) for the full checklist.
 
-1. Check that local secrets are excluded, run `/security-check` and push your work to GitHub.
+1. Use [prompt 6](docs/PROMPTS.md#6-finish-a-task) for the security check and push. Wait for classmate review and merge.
 2. Import the repository into Vercel and choose the folder containing `package.json` and `api/`.
 3. Select Vite, use `npm run build` as the build command and publish `dist`.
 4. Set the variables in Vercel for each environment you use and deploy.
