@@ -37,7 +37,7 @@ Use the component name as the .tsx filename.
 | OrderStatusBadge | orders/components/ | status: 'pending' or 'paid' or 'failed' |
 
 Product uses the product fields in [Architecture](ARCHITECTURE.md).
-CartLine pairs a product with a quantity.
+CartLine pairs a product and its chosen variant with a quantity.
 An action marked ? is optional.
 Hide its button until that step is ready.
 Reuse PriceTag anywhere you show money.

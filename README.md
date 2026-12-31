@@ -303,7 +303,7 @@ Disconnect and reopen it to check that the saved catalogue works and checkout st
 - [ ] Keep secrets out of front-end code, Git, chat, logs and all `VITE_` variables.
 - [ ] Enable Supabase row-level security (RLS) on every table and test with two customers.
 - [ ] Check the signed-in user and admin role on the server before allowing admin actions.
-- [ ] Have the server reload prices and stock using product IDs and positive whole quantities.
+- [ ] Have the server reload prices and stock using variant IDs and positive whole quantities.
 - [ ] Calculate totals on the server in whole paisa (100 paisa = NPR 1).
 - [ ] Verify order ownership and ask Khalti about the saved payment ID on the server.
 - [ ] Require `Completed`, a matching ID and amount, and a unique transaction ID before marking an order paid.

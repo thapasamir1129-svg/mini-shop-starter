@@ -10,11 +10,12 @@ Cart Sheet and empty cart
 
 ## Data used
 
-Product IDs and quantities in React state, plus current catalogue data
+Variant IDs and quantities in React state, plus current catalogue data
 
 ## Rules
 
-Combine repeated additions into one line.
+Combine repeated additions of the same variant into one line.
+Keep two choices of one product, such as plain and printed, as separate lines.
 Use QuantityStepper for whole numbers from one to available stock.
 Provide a separate Remove button.
 Calculate the estimated total in paisa.
