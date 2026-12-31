@@ -1,18 +1,63 @@
 # My shop
 
-- Shop name - TODO
-- What I sell - TODO list three products and their prices in NPR.
-- Who buys - TODO describe one buyer and what they need.
-- Pages - TODO list where a buyer starts and how they finish.
-- Out of scope - TODO name two things to leave for later.
+- Shop name - Mato & Dhago (working name, can change before deploy)
+- Who buys - students and young people in Nepal who want a small, affordable gift.
+- What makes it different - a free gift note, handwritten and packed with the order.
 
-## Example only | Himalayan handicrafts
+## What I sell
 
-Delete this section after writing your plan.
+| Product | Price | Choices |
+| --- | --- | --- |
+| Dhaka fabric tote bag | NPR 850 | 2 colours (TODO name them) |
+| Handmade felt coasters, set of 4 | NPR 450 | None |
+| Lokta paper notebook | NPR 350 | Plain or printed cover |
 
-- Shop name - Himalayan Handicrafts
-- Products - felt pouch (NPR 450), woven scarf (NPR 1,500), paper journal (NPR 600)
-- Buyers - people in Kathmandu looking for handmade gifts under NPR 2,000
-- Pages - catalogue, product details, sign-in, checkout, my orders and admin
-- Cart - a side panel that opens from any shop page
-- Out of scope - international shipping, custom orders and real payments
+- TODO - Write a short, true description for each product (size, material, who makes it).
+- TODO - Take or get permission for a clear photo of each product and choice.
+- TODO - Count the starting stock for each choice.
+
+## Pages
+
+A buyer starts at Shop and finishes at Payment result.
+
+1. Shop - all products with photos and prices.
+2. Product details - description, colour or cover choice, and stock in words.
+3. Cart - a side panel that opens from any shop page.
+4. Sign up and login - needed at checkout, not for browsing.
+5. Checkout - delivery details, gift note, delivery fee and total.
+6. Payment result - paid, pending or failed.
+7. My orders - past orders and receipts.
+8. Admin - products, photos and stock, plus each order's address and gift note.
+
+## Choosing a colour or cover
+
+- The buyer picks on the product page before adding to the cart.
+- Each choice has its own stock. A sold-out choice is labelled in words and cannot be added.
+- Two choices of one product are two separate lines in the cart.
+
+## Delivery
+
+- Kathmandu Valley only, with one flat fee per order.
+- Fee - TODO (needed before milestone 7).
+- Delivery time - TODO. Show no promise until this is decided.
+- Checkout asks for name, phone number, area and nearest landmark.
+
+## Gift note
+
+- Optional and free, in Nepali or English, up to 200 characters.
+- The buyer sees a preview on a lokta-paper style card while typing.
+- The buyer can change or clear it until they go to pay.
+- Only the buyer and the admin can read it.
+
+## Out of scope for the first version
+
+- Delivery outside the Kathmandu Valley
+- Real payments (Khalti sandbox only) and cash on delivery
+- Discount codes and customer reviews
+- Custom or bulk orders
+- A full Nepali translation
+
+## Still to decide
+
+- TODO - Contact details to show buyers. Never make these up.
+- TODO - Whether to add a short privacy page before collecting names and phone numbers.

@@ -4,7 +4,7 @@ This is a planning kit with empty folders.
 There is no app to run yet.
 
 1. Students start with [today's checklist](../STUDENT_SETUP.md).
-2. All coding tools follow [the project rules](../AGENTS.md).
+2. Write your own requests with [the prompt book](PROMPTS.md). Follow [the class workflow](WORKFLOW.md) from board setup to review. All coding tools follow [the project rules](../AGENTS.md).
 3. Describe the shop in [Context](CONTEXT.md).
 4. Choose [Style](STYLE.md) and review [Components](COMPONENTS.md).
 5. Check the folders, tables and setup in [Architecture](ARCHITECTURE.md).

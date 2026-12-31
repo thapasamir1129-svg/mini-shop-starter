@@ -35,5 +35,5 @@ Keep the same layout when switching to Supabase.
 
 At step 4, use this separate prompt.
 
-> Read AGENTS.md and plan the four tables and access rules in ARCHITECTURE.md.
+> Read AGENTS.md and plan the five tables and access rules in ARCHITECTURE.md.
 > Connect only the catalogue and test public reads and blocked writes.

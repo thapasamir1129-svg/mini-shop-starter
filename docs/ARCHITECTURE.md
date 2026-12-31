@@ -1,6 +1,25 @@
 # How the shop fits together
 
-TODO - List your pages and any extra product fields here.
+Mato & Dhago needs these additions to the starter plan.
+
+- A product_variants table, so each colour or cover has its own stock.
+- Delivery details, a delivery fee and a gift note on each order.
+- Admin access to read orders, so they can be packed and delivered.
+
+## Pages and addresses
+
+| Page | Address | Who can open it |
+| --- | --- | --- |
+| Shop | / | Everyone |
+| Product details | /products/:id | Everyone |
+| Cart | Side panel, no address | Everyone |
+| Sign up and login | /login | Everyone |
+| Checkout | /checkout | Signed-in customers |
+| Payment result | /payment/return | The customer who placed the order |
+| My orders | /orders and /orders/:id | The customer who placed the order |
+| Admin | /admin | Admins only |
+
+These addresses are proposals. Separate addresses need a routing package, so ask before installing one.
 
 ## Planned folders
 
@@ -10,8 +29,8 @@ src/
     catalog/     Product list and details
     cart/        Cart state and side panel
     auth/        Sign-up and login
-    admin/       Products and images
-    checkout/    Review and payment return
+    admin/       Products, choices, images and orders to pack
+    checkout/    Delivery details, gift note, review and payment return
     orders/      Customer receipts
   components/ui/ Shared shadcn controls
   lib/           Supabase client and money helpers
@@ -36,27 +55,38 @@ Store money as whole paisa (100 paisa = NPR 1).
 
 | Table | Columns |
 | --- | --- |
-| products | id, name, description, price_paisa, stock, image_path, active |
+| products | id, name, description, price_paisa, image_path, active |
+| product_variants | id, product_id, label, stock, image_path (optional), active |
 | profiles | id (Auth user ID), role (customer or admin) |
-| orders | id, user_id, total_paisa, status, pidx (unique), transaction_id (unique), created_at |
-| order_items | id, order_id, product_id, product_name, unit_price_paisa, quantity |
+| orders | id, user_id, delivery_name, delivery_phone, delivery_area, delivery_landmark, gift_note (optional), delivery_fee_paisa, total_paisa, status, needs_review, pidx (unique), transaction_id (unique), created_at |
+| order_items | id, order_id, product_id, variant_id, product_name, variant_label, unit_price_paisa, quantity |
 
 Link orders.user_id to profiles.id.
-Link order_items to orders and products by their IDs.
-Save the name and price at purchase so receipts stay accurate.
+Link product_variants to products by product_id.
+Link order_items to orders, products and product_variants by their IDs.
+Save the name, choice and price at purchase so receipts stay accurate.
+
+- Stock lives only in product_variants. The coasters get one variant called Standard, and the page hides the chooser.
+- Every choice of a product costs the same, so the price stays in products.
+- total_paisa is the items plus delivery_fee_paisa.
+- Limit gift_note to 200 characters in the database as well as the form.
+- Use needs_review for a paid order that no longer has enough stock.
+- TODO - Set the delivery fee before milestone 7.
+
 Require positive prices and quantities, and nonnegative stock.
 Leave payment IDs empty until Khalti supplies them.
 
 Enable Row Level Security (RLS) on every table.
 These rules decide which rows a user can read or change.
 
-- Everyone can read active products.
-- Only admins can edit products and upload to the product-images bucket.
+- Everyone can read active products and their active variants.
+- Only admins can edit products and variants and upload to the product-images bucket.
 - Allow public reads of shop photos only.
 - Create customer profiles automatically on signup with a database trigger.
 - Users can read their own profile but cannot change roles.
 - Only the project owner assigns admins in Supabase.
 - Customers can read only their orders and those orders' items.
+- Admins can read all orders and items, but cannot edit them from the browser.
 - Only trusted server code can write orders and items.
 
 ## Browser and server
@@ -64,6 +94,9 @@ These rules decide which rows a user can read or change.
 React displays data, keeps the cart and uses Supabase Auth.
 Supabase stores rows and images and enforces access rules.
 The Vercel function checks the user, prices, stock and Khalti result.
+The browser sends only variant IDs, quantities, delivery details and the gift note.
+The server looks up prices and stock, adds the delivery fee and checks the text lengths.
+Show the gift note as plain text, never as HTML.
 See [Checkout](features/checkout.md) for the payment sequence.
 
 ## Run later
