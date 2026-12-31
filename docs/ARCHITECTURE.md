@@ -11,7 +11,7 @@ Mato & Dhago needs these additions to the starter plan.
 | Page | Address | Who can open it |
 | --- | --- | --- |
 | Shop | / | Everyone |
-| Product details | /products/:id | Everyone |
+| Product details | /products/:slug | Everyone |
 | Cart | Side panel, no address | Everyone |
 | Sign up and login | /login | Everyone |
 | Checkout | /checkout | Signed-in customers |
@@ -55,8 +55,8 @@ Store money as whole paisa (100 paisa = NPR 1).
 
 | Table | Columns |
 | --- | --- |
-| products | id, name, description, price_paisa, image_path, active |
-| product_variants | id, product_id, label, stock, image_path (optional), active |
+| products | id, slug (unique), name, description, price_paisa, choice_name (optional), sort_order, active |
+| product_variants | id, product_id, label, stock, image_path (optional), image_alt (optional), sort_order, active |
 | profiles | id (Auth user ID), role (customer or admin) |
 | orders | id, user_id, delivery_name, delivery_phone, delivery_area, delivery_landmark, gift_note (optional), delivery_fee_paisa, total_paisa, status, needs_review, pidx (unique), transaction_id (unique), created_at |
 | order_items | id, order_id, product_id, variant_id, product_name, variant_label, unit_price_paisa, quantity |

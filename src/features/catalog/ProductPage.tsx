@@ -8,11 +8,12 @@ import { PriceTag } from './components/PriceTag'
 import { ProductPhoto } from './components/ProductPhoto'
 import { StockBadge } from './components/StockBadge'
 import { VariantPicker } from './components/VariantPicker'
-import { activeVariants, type Product } from './products'
+import type { Product } from './products'
+import { useProducts } from './useProducts'
 
-export function ProductPage({ products }: { products: Product[] }) {
-  const { id } = useParams()
-  const product = products.find((item) => item.id === id && item.active)
+export function ProductPage() {
+  const { slug } = useParams()
+  const product = useProducts().find((item) => item.slug === slug)
 
   if (!product) return <NotFoundPage />
   // The key starts each product with a fresh choice.
@@ -21,7 +22,7 @@ export function ProductPage({ products }: { products: Product[] }) {
 
 function ProductDetails({ product }: { product: Product }) {
   usePageTitle(product.name)
-  const variants = activeVariants(product)
+  const { variants } = product
   const [selectedId, setSelectedId] = useState(variants.find((variant) => variant.stock > 0)?.id)
   const selected = variants.find((variant) => variant.id === selectedId)
 
