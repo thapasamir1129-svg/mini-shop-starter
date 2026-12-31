@@ -14,3 +14,5 @@ Add one row when you make a choice. Use YYYY-MM-DD for the date.
 | 2026-12-31 | Follow the device's light or dark setting | Buyers get the theme they already use, with no extra button |
 | 2026-12-31 | Show "Only 3 left" or fewer in words, then "Sold out" | Buyers can understand stock without relying on colour |
 | 2026-12-31 | Samir tests, reviews and merges each pull request. The AI never approves or merges | There is no classmate reviewer, so this replaces the classmate review in AGENTS.md and docs/WORKFLOW.md |
+| 2026-12-31 | Treat this as a practice shop with demo stock and free stock photos | There are no real products, so every page says nothing is for sale |
+| 2026-12-31 | Credit every photographer on a Photo credits page | Two notebook photos use CC BY 2.0, which requires credit |
